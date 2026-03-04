@@ -2,14 +2,16 @@ import React, { useState } from 'react';
 import { Search, SlidersHorizontal, ChevronDown, ChevronRight, Grid, List } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { 
-  DropdownMenu, 
-  DropdownMenuContent, 
-  DropdownMenuItem, 
-  DropdownMenuTrigger 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
 import { Layout } from '@/components/Layout';
 import { useCart } from '@/lib/cart-context';
+import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 
 const allProducts = [
   {
@@ -17,56 +19,64 @@ const allProducts = [
     name: 'Cyberpunk Oversized Hoodie',
     price: 89.00,
     image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=800',
-    category: 'Hoodies'
+    category: 'Hoodies',
+    sizes: ['S', 'M', 'L', 'XL']
   },
   {
     id: '2',
     name: 'Techwear Utility Joggers',
     price: 120.00,
     image: 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&q=80&w=800',
-    category: 'Pants'
+    category: 'Pants',
+    sizes: ['30', '32', '34', '36']
   },
   {
     id: '3',
     name: 'Neon Night Graphic Tee',
     price: 45.00,
     image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&q=80&w=800',
-    category: 'T-Shirts'
+    category: 'T-Shirts',
+    sizes: ['S', 'M', 'L', 'XL']
   },
   {
     id: '4',
     name: 'Urban Explorer Bomber Jacket',
     price: 160.00,
     image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&q=80&w=800',
-    category: 'Jackets'
+    category: 'Jackets',
+    sizes: ['M', 'L', 'XL']
   },
   {
     id: '5',
     name: 'Midnight Black Beanie',
     price: 25.00,
     image: 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=80&w=800',
-    category: 'Accessories'
+    category: 'Accessories',
+    sizes: ['One Size']
   },
   {
     id: '6',
     name: 'Street Soul Cargo Pants',
     price: 95.00,
     image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&q=80&w=800',
-    category: 'Pants'
+    category: 'Pants',
+    sizes: ['30', '32', '34']
   },
   {
     id: '7',
     name: 'Concrete Jungle Windbreaker',
     price: 110.00,
     image: 'https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&q=80&w=800',
-    category: 'Jackets'
+    category: 'Jackets',
+    sizes: ['S', 'M', 'L']
   },
   {
     id: '8',
     name: 'Underground Logo Tee',
     price: 35.00,
     image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&q=80&w=800',
-    category: 'T-Shirts'
+    category: 'T-Shirts',
+    sizes: ['S', 'M', 'L', 'XL']
   }
 ];
 
@@ -74,10 +84,26 @@ const categories = ['All', 'Hoodies', 'Pants', 'T-Shirts', 'Jackets', 'Accessori
 
 export default function Shop() {
   const { addItem } = useCart();
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [sortBy, setSortBy] = useState('Featured');
-  
+
+  const handleAddToCart = (product: any) => {
+    addItem({
+      ...product,
+      quantity: 1,
+      size: product.sizes[0]
+    });
+    toast.success(`ADDED TO CART: ${product.name}`, {
+      description: `Default size ${product.sizes[0]} selected`,
+      action: {
+        label: "VIEW CART",
+        onClick: () => navigate('/cart')
+      }
+    });
+  };
+
   const filteredProducts = allProducts.filter(product => {
     const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = selectedCategory === 'All' || product.category === selectedCategory;
@@ -159,15 +185,17 @@ export default function Shop() {
               {filteredProducts.map((product) => (
                 <div key={product.id} className="group relative flex flex-col space-y-4">
                   <div className="aspect-[3/4] overflow-hidden bg-muted">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0"
-                    />
+                    <Link to={`/product/${product.id}`}>
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0"
+                      />
+                    </Link>
                     <div className="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                      <Button 
+                      <Button
                         className="w-full rounded-none uppercase font-bold tracking-widest h-12"
-                        onClick={() => addItem({ ...product, quantity: 1 })}
+                        onClick={() => handleAddToCart(product)}
                       >
                         Add to Cart
                       </Button>
@@ -175,7 +203,9 @@ export default function Shop() {
                   </div>
                   <div className="space-y-1">
                     <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{product.category}</p>
-                    <h3 className="font-display text-xl font-bold tracking-tight uppercase italic">{product.name}</h3>
+                    <Link to={`/product/${product.id}`}>
+                      <h3 className="font-display text-xl font-bold tracking-tight uppercase italic hover:text-primary transition-colors">{product.name}</h3>
+                    </Link>
                     <p className="text-lg font-bold tracking-tighter">${product.price.toFixed(2)}</p>
                   </div>
                 </div>

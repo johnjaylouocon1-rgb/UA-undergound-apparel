@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { handleDemo } from "./routes/demo";
+import { getProducts, getProductById } from "./routes/products";
 
 export function createServer() {
   const app = express();
@@ -18,6 +19,10 @@ export function createServer() {
   });
 
   app.get("/api/demo", handleDemo);
+
+  // Product routes
+  app.get("/api/products", getProducts);
+  app.get("/api/products/:id", getProductById);
 
   return app;
 }

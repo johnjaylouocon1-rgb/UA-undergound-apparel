@@ -11,6 +11,11 @@ import { Layout } from "@/components/Layout";
 import Index from "./pages/Index";
 import Shop from "./pages/Shop";
 import Cart from "./pages/Cart";
+import ProductDetails from "./pages/ProductDetails";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Checkout from "./pages/Checkout";
+import AdminDashboard from "./pages/AdminDashboard";
 import NotFound from "./pages/NotFound";
 
 // Placeholders for future pages
@@ -38,12 +43,12 @@ const App = () => (
             <Route path="/new" element={<Shop />} />
             <Route path="/collections" element={<Placeholder name="Collections" />} />
             <Route path="/essentials" element={<Placeholder name="Underground Essentials" />} />
-            <Route path="/product/:id" element={<Placeholder name="Product Details" />} />
+            <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="/cart" element={<Cart />} />
-            <Route path="/checkout" element={<Placeholder name="Checkout" />} />
-            <Route path="/login" element={<Placeholder name="Login" />} />
-            <Route path="/register" element={<Placeholder name="Register" />} />
-            <Route path="/admin" element={<Placeholder name="Admin Dashboard" />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/admin" element={<AdminDashboard />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<Layout><NotFound /></Layout>} />
           </Routes>
