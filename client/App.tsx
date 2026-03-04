@@ -16,6 +16,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Checkout from "./pages/Checkout";
 import AdminDashboard from "./pages/AdminDashboard";
+import Collections from "./pages/Collections";
 import NotFound from "./pages/NotFound";
 
 // Placeholders for future pages
@@ -41,7 +42,7 @@ const App = () => (
             <Route path="/" element={<Layout><Index /></Layout>} />
             <Route path="/shop" element={<Shop />} />
             <Route path="/new" element={<Shop />} />
-            <Route path="/collections" element={<Placeholder name="Collections" />} />
+            <Route path="/collections" element={<Collections />} />
             <Route path="/essentials" element={<Placeholder name="Underground Essentials" />} />
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="/cart" element={<Cart />} />

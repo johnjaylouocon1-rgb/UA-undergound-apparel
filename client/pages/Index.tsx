@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ShoppingBag, Zap, Shield, Truck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
+import { Marquee } from '@/components/Marquee';
+
 const featuredProducts = [
   {
     id: '1',
@@ -85,6 +87,17 @@ export default function Index() {
           </div>
         </div>
       </section>
+
+      {/* Marquee Ticker */}
+      <div className="bg-primary text-primary-foreground py-4 border-y overflow-hidden whitespace-nowrap">
+        <Marquee speed={20} className="[--gap:4rem]">
+          {Array(10).fill(null).map((_, i) => (
+            <span key={i} className="text-2xl font-display font-bold uppercase italic tracking-widest">
+              NEW DROP AVAILABLE • UA UNDERGROUND • LIMITED EDITION • STREETWEAR CULTURE •
+            </span>
+          ))}
+        </Marquee>
+      </div>
 
       {/* Featured Products */}
       <section className="container py-24">
